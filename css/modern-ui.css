@@ -1,0 +1,685 @@
+/* ==========================================================================
+   iOS Light Liquid Glass Portfolio UI
+   ========================================================================== */
+
+:root {
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.14) 100%);
+  --glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.24) 100%);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-border-hover: rgba(255, 255, 255, 0.90);
+  --glass-specular: inset 0 1.5px 1px rgba(255, 255, 255, 0.88), inset 0 -1px 1px rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 14px 36px -12px rgba(30, 41, 59, 0.12);
+  --glass-glow: 0 22px 48px -12px rgba(3, 137, 255, 0.24);
+  --ui-text: #0f172a;
+  --ui-text-muted: #334155;
+  --ui-text-soft: #64748b;
+  --ui-primary: #0389ff;
+  --ui-indigo: #6366f1;
+  --ui-gradient: linear-gradient(135deg, #0389ff 0%, #6366f1 100%);
+  --ui-radius-lg: 26px;
+  --ui-radius-md: 18px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #e8f1ff !important;
+  background-image:
+    radial-gradient(ellipse 65% 50% at 10% 8%, rgba(56, 189, 248, 0.42), transparent 58%),
+    radial-gradient(ellipse 55% 45% at 88% 12%, rgba(167, 139, 250, 0.40), transparent 58%),
+    radial-gradient(ellipse 60% 50% at 50% 55%, rgba(99, 102, 241, 0.20), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 20% 92%, rgba(45, 212, 191, 0.28), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ui-text) !important;
+}
+
+.text-black,
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ui-text) !important;
+}
+
+p, li, address {
+  color: var(--ui-text-muted);
+}
+
+/* Subtle background grid lines */
+.lines-wrap .lines-inner .lines {
+  border-color: rgba(15, 23, 42, 0.045) !important;
+}
+
+/* ==========================================================================
+   Floating Light Liquid Glass Navbar
+   ========================================================================== */
+.site-nav.dark {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 28px -10px rgba(15, 23, 42, 0.08);
+  margin-bottom: 0 !important;
+}
+
+.site-nav .logo {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ui-text) !important;
+}
+
+.site-nav.dark .burger span,
+.site-nav.dark .burger:before,
+.site-nav.dark .burger:after {
+  background: var(--ui-text) !important;
+}
+
+/* ==========================================================================
+   Hero & Author Section
+   ========================================================================== */
+#home-section {
+  padding-top: 4.5rem !important;
+  padding-bottom: 2rem !important;
+}
+
+#home-section .heading {
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--ui-text) !important;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  color: #026fd1;
+  font-family: 'PT Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+}
+
+.gradient-text {
+  background: var(--ui-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#about-section {
+  margin-top: 1.5rem !important;
+  padding-top: 1.5rem !important;
+}
+
+#about-section .container {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(167, 139, 250, 0.16) 50%, rgba(45, 212, 191, 0.12) 100%) !important;
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 32px;
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  padding: 3rem 2rem !important;
+}
+
+#about-section .container .author-wrap {
+  margin-top: 0 !important;
+  margin-bottom: 2rem;
+}
+
+#about-section .author-wrap img {
+  width: 152px;
+  height: 152px;
+  object-fit: cover;
+  padding: 4px;
+  background: var(--ui-gradient);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), var(--glass-glow);
+  transition: transform 0.35s ease;
+}
+
+#about-section .author-wrap img:hover {
+  transform: scale(1.05);
+}
+
+#about-section .author-wrap p {
+  color: var(--ui-primary);
+  font-family: 'PT Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.about-bio-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--ui-radius-lg);
+  padding: 2rem 2.25rem;
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  margin-bottom: 1.75rem;
+}
+
+.about-bio-card p {
+  color: var(--ui-text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 0.9rem;
+}
+
+.about-bio-card p:last-child {
+  margin-bottom: 0;
+}
+
+.about-bio-card strong {
+  color: var(--ui-text);
+}
+
+/* Liquid Glass Experience Cards */
+.exp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+  margin-bottom: 2.25rem;
+}
+
+.exp-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 1.45rem 1.65rem 1.45rem 1.9rem;
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.32s ease, border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.exp-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--ui-gradient);
+}
+
+.exp-card:hover {
+  transform: translateY(-5px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-specular), var(--glass-glow);
+}
+
+.exp-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.45rem;
+}
+
+.exp-role {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ui-text) !important;
+  margin: 0;
+}
+
+.exp-company {
+  color: var(--ui-primary);
+  font-weight: 700;
+}
+
+.exp-date-pill {
+  font-family: 'PT Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(3, 137, 255, 0.10);
+  border: 1px solid rgba(3, 137, 255, 0.22);
+  color: #026fd1;
+}
+
+.exp-meta {
+  font-size: 13px;
+  color: var(--ui-text-soft);
+  margin-bottom: 0.55rem;
+  font-weight: 600;
+}
+
+.exp-desc {
+  font-size: 14px;
+  color: var(--ui-text-muted);
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* Liquid Glass CTA Buttons */
+.btn-modern-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: var(--ui-gradient);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  border: none;
+  box-shadow: 0 12px 28px -8px rgba(3, 137, 255, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-modern-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -8px rgba(3, 137, 255, 0.55);
+}
+
+.btn-modern-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  color: var(--ui-text) !important;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-modern-outline:hover {
+  transform: translateY(-2px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  color: var(--ui-primary) !important;
+}
+
+/* ==========================================================================
+   Section Headings
+   ========================================================================== */
+.section-heading {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ui-text) !important;
+}
+
+/* ==========================================================================
+   Liquid Glass Filter Pills & Project Cards
+   ========================================================================== */
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.portfolio-filters a {
+  display: inline-block;
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ui-text-muted);
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  text-decoration: none !important;
+  transition: all 0.24s ease;
+}
+
+.portfolio-filters a:hover {
+  color: var(--ui-primary);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-1px);
+}
+
+.portfolio-filters a.active {
+  background: var(--ui-gradient);
+  color: #ffffff !important;
+  border-color: transparent;
+  box-shadow: 0 10px 24px -6px rgba(3, 137, 255, 0.45);
+}
+
+/* Light Liquid Glass Project Card — Clean at rest, sleek overlay on hover */
+.portfolio-item {
+  border-radius: 26px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  height: 260px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.portfolio-item .reveal-wrap,
+.portfolio-item .reveal-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portfolio-item img {
+  max-width: 100%;
+  max-height: 190px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.portfolio-item:hover {
+  transform: translateY(-8px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-specular), var(--glass-glow);
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.07) !important;
+}
+
+/* Keep overlay hidden at rest so there is NO dark shadow behind the card */
+.portfolio-item .overlay {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.portfolio-item:hover .overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+.portfolio-item .overlay:before {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.84) 100%) !important;
+  backdrop-filter: blur(4px);
+}
+
+.portfolio-item .wrap-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ui-gradient);
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 16px !important;
+  right: 16px !important;
+  box-shadow: 0 8px 18px -4px rgba(3, 137, 255, 0.5);
+}
+
+.portfolio-item .portfolio-item-content {
+  bottom: 18px !important;
+  left: 22px !important;
+  right: 22px !important;
+}
+
+.portfolio-item .portfolio-item-content h3 {
+  font-size: 18px !important;
+  font-weight: 800;
+  color: #ffffff !important;
+  letter-spacing: -0.01em;
+  margin-bottom: 3px !important;
+}
+
+.portfolio-item .portfolio-item-content p {
+  font-size: 11.5px !important;
+  font-family: 'PT Mono', monospace;
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* ==========================================================================
+   Liquid Glass Skill Cards
+   ========================================================================== */
+.skill-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--ui-radius-lg);
+  padding: 1.6rem 1rem;
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  margin-bottom: 1.5rem;
+  transition: transform 0.28s ease, background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-specular), var(--glass-glow);
+}
+
+.skill-card .progressbar {
+  margin: 0 !important;
+}
+
+.skill-card .progressbar .number {
+  color: var(--ui-text) !important;
+  font-weight: 800;
+}
+
+.skill-card .progressbar .caption {
+  font-weight: 700;
+  color: var(--ui-text-muted);
+  margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   Light Liquid Glass Footer / Contact Section
+   ========================================================================== */
+.site-footer {
+  margin-top: 5rem;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 -10px 30px -12px rgba(15, 23, 42, 0.06);
+  color: var(--ui-text-muted);
+  border-top-left-radius: 36px;
+  border-top-right-radius: 36px;
+  padding: 72px 0 60px !important;
+}
+
+.site-footer .section-heading,
+.site-footer .widget h3 {
+  color: var(--ui-text) !important;
+}
+
+.site-footer address {
+  color: var(--ui-text-soft);
+  font-size: 15px;
+}
+
+.site-footer a {
+  color: var(--ui-text-muted) !important;
+}
+
+.site-footer a:hover {
+  color: var(--ui-primary) !important;
+}
+
+.site-footer .social li a {
+  width: 46px !important;
+  height: 46px !important;
+  background: var(--ui-gradient) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px -6px rgba(3, 137, 255, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-footer .social li a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px -6px rgba(3, 137, 255, 0.65);
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Light Liquid Glass Project Detail Pages (Standalone & AJAX Inline)
+   ========================================================================== */
+.back-to-portfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  color: var(--ui-text) !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  margin-bottom: 1.75rem;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.back-to-portfolio:hover {
+  transform: translateX(-3px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  color: var(--ui-primary) !important;
+}
+
+#portfolio-single-holder .back-to-portfolio {
+  display: none !important;
+}
+
+.portfolio-single-inner {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 2.5rem;
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+}
+
+.portfolio-single-inner .heading-portfolio-single-h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ui-text) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.portfolio-single-inner .col-lg-3.my-5,
+.portfolio-single-inner .col-lg-4.my-5 {
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.portfolio-single-inner .col-lg-3.my-5 img,
+.portfolio-single-inner .col-lg-4.my-5 img {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--glass-shadow);
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.portfolio-single-inner .col-lg-3.my-5 img:hover,
+.portfolio-single-inner .col-lg-4.my-5 img:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--glass-glow);
+}
+
+.detail-v1 {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), 0 6px 18px -6px rgba(15, 23, 42, 0.06);
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+  height: 100%;
+}
+
+.detail-v1 .detail-label {
+  color: var(--ui-text-soft);
+  margin-bottom: 4px;
+}
+
+.detail-v1 .detail-val,
+.detail-v1 .detail-val a {
+  font-weight: 700;
+  color: var(--ui-text) !important;
+  font-size: 14px !important;
+}
+
+.detail-v1 .detail-val a:hover {
+  color: var(--ui-primary) !important;
+}
+
+.portfolio-single-inner .col-md-6 > p {
+  color: var(--ui-text-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.portfolio-single-inner .col-md-6 > p b {
+  color: var(--ui-text);
+}
+
+@media (max-width: 767.98px) {
+  .about-bio-card,
+  .portfolio-single-inner {
+    padding: 1.5rem;
+  }
+}

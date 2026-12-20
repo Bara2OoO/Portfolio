@@ -472,6 +472,10 @@ var portfolioItemClick = function() {
 		var id = $(this).data('id'),
 		href = $(this).attr('href');
 
+		if (window.location.protocol === 'file:') {
+			return;
+		}
+
 		if ( $('#portfolio-single-holder > div').length ) {
 			$('#portfolio-single-holder > div').remove();
 		} 
@@ -554,6 +558,9 @@ var loadPortfolioSinglePage = function(id, href) {
 					TweenMax.to('.loader-portfolio-wrap', 1, { top: '0px', autoAlpha: 0, ease: Power4.easeOut });	
 				} });
 			}, 700 );
+		},
+		error: function() {
+			window.location.href = href;
 		}
 	});
 
