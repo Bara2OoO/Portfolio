@@ -640,6 +640,22 @@ p, li, address {
   box-shadow: var(--glass-glow);
 }
 
+/* Keep store badges (Google Play / App Store) clean with no white box */
+.portfolio-single-inner .col-lg-4.my-5 a img[src*="google.png"],
+.portfolio-single-inner .col-lg-4.my-5 a img[src*="apple.png"] {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border-radius: 10px;
+}
+
+.portfolio-single-inner .col-lg-4.my-5 a img[src*="google.png"]:hover,
+.portfolio-single-inner .col-lg-4.my-5 a img[src*="apple.png"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.35) !important;
+}
+
 .detail-v1 {
   background: var(--glass-bg);
   backdrop-filter: blur(20px) saturate(190%);

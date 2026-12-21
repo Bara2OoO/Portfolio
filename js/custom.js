@@ -466,6 +466,24 @@ OnePageNavigation();
 
 
 // load ajax page
+var closePortfolioSinglePage = function() {
+	if ( !$('#portfolio-single-holder > div').length ) {
+		return;
+	}
+
+	setTimeout(function(){
+		$('html, body').animate({
+			scrollTop: $('#portfolio-section').offset().top - 50
+		}, 700, 'easeInOutExpo');
+	}, 200);
+
+	TweenMax.set('.portfolio-wrapper', { visibility: 'visible', height: 'auto' });
+	TweenMax.to('.portfolio-single-inner', 1, { marginTop: '50px', opacity: 0,  display: 'none', onComplete() {
+		$('#portfolio-single-holder > div').remove();
+		TweenMax.to('.portfolio-wrapper', 1, { marginTop: '0px', autoAlpha: 1, position: 'relative' });
+	} });
+};
+
 var portfolioItemClick = function() {
 	$('.ajax-load-page').on('click', function(e) {
 
@@ -495,25 +513,32 @@ var portfolioItemClick = function() {
 			loadPortfolioSinglePage(id, href);
 		}, 100);
 
+		if (window.history && window.history.pushState) {
+			window.history.pushState({ portfolioProject: href, portfolioId: id }, '', '#project=' + encodeURIComponent(href));
+		}
+
 		e.preventDefault();
 
 	});
 
 	// Close
 	$('body').on('click', '.js-close-portfolio', function() {
+		if (window.history && window.history.state && window.history.state.portfolioProject) {
+			window.history.back();
+			return;
+		}
+		closePortfolioSinglePage();
+	});
 
-		setTimeout(function(){
-			$('html, body').animate({
-				scrollTop: $('#portfolio-section').offset().top - 50
-			}, 700, 'easeInOutExpo');
-		}, 200);
-
-		TweenMax.set('.portfolio-wrapper', { visibility: 'visible', height: 'auto' });
-		TweenMax.to('.portfolio-single-inner', 1, { marginTop: '50px', opacity: 0,  display: 'none', onComplete() {
-			TweenMax.to('.portfolio-wrapper', 1, { marginTop: '0px', autoAlpha: 1, position: 'relative' });
-
-		} });
-		
+	window.addEventListener('popstate', function(e) {
+		if (e.state && e.state.portfolioProject) {
+			if ( $('#portfolio-single-holder > div').length ) {
+				$('#portfolio-single-holder > div').remove();
+			}
+			loadPortfolioSinglePage(e.state.portfolioId || 2, e.state.portfolioProject);
+		} else {
+			closePortfolioSinglePage();
+		}
 	});
 };
 
